@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -78,12 +79,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Casa Luma Clinic" },
       {
         name: "description",
-        content: "Thoughtful private care in Los Angeles. A fictional concept by Boldline.",
+        content:
+          "Thoughtful private care in Los Angeles. A fictional clinic, website design by Boldline.",
       },
       { property: "og:title", content: "Casa Luma Clinic" },
       {
         property: "og:description",
-        content: "Thoughtful private care in Los Angeles. A fictional concept by Boldline.",
+        content:
+          "Thoughtful private care in Los Angeles. A fictional clinic, website design by Boldline.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -109,8 +112,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const lang = useRouterState({
+    select: (s) => (/^\/es(\/|$)/.test(s.location.pathname) ? "es" : "en"),
+  });
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <HeadContent />
       </head>

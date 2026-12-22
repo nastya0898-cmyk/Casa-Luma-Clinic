@@ -162,7 +162,7 @@ export function LumaChat({
       setBusy(false);
       inFlight.current = false;
       setCooldown(true);
-      window.setTimeout(() => setCooldown(false), 5000);
+      window.setTimeout(() => setCooldown(false), 600);
       if (open) textarea.current?.focus();
     }
   }
@@ -313,11 +313,7 @@ export function LumaChat({
                 onChange={(e) => setInput(e.target.value)}
               />
               <PromptInputFooter className="justify-between">
-                <span className="chat-count">
-                  {cooldown
-                    ? t(lang, "Please wait a moment", "Espera un momento")
-                    : `${input.length}/500`}
-                </span>
+                <span className="chat-count">{input.length}/500</span>
                 <PromptInputSubmit
                   aria-label={t(lang, "Send message", "Enviar mensaje")}
                   status={busy ? "submitted" : "ready"}

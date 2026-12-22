@@ -618,15 +618,6 @@ footer {
 .about-layout p {
   margin-top: 25px;
 }
-.booking-placeholder {
-  padding: 40px;
-  background: var(--secondary);
-  border-radius: 8px;
-  max-width: 760px;
-}
-.booking-placeholder p {
-  margin: 20px 0;
-}
 .skip-link {
   position: fixed;
   top: -100px;
@@ -1018,9 +1009,6 @@ footer {
   .about-layout {
     grid-template-columns: 1fr;
     gap: 30px;
-  }
-  .booking-placeholder {
-    padding: 25px;
   }
   .luma-panel {
     inset: 0;
@@ -2222,4 +2210,462 @@ footer {
   max-height: 65vh;
   overflow: auto;
   gap: 16px;
+}
+
+/* Easier-to-read navigation, links and small print. */
+.nav,
+.language-switch,
+.text-link,
+.specialty-view {
+  font-size: 16px;
+}
+.hero-foot,
+.image-caption,
+.footer-top > a:not(.brand),
+.footer-top p,
+.footer-bottom,
+.doctor-list small,
+.filter-fields label {
+  font-size: 15px;
+}
+.button,
+.chat-suggestions button,
+.chat-action,
+.chat-mobile-book,
+.chat-note,
+.chat-count,
+.chat-error,
+.luma-header small {
+  font-size: 14px;
+}
+.site-header .button,
+.hero-actions .button,
+.final-visit .button {
+  font-size: 15px;
+}
+.chat-note {
+  line-height: 1.5;
+}
+.chat-message ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+@media (max-width: 1000px) {
+  .nav {
+    font-size: 15px;
+    gap: 18px;
+  }
+}
+@media (max-width: 800px) {
+  .nav.open {
+    font-size: 18px;
+    gap: 22px;
+  }
+}
+@media (max-width: 700px) {
+  .site-header .button {
+    font-size: 14px;
+  }
+  .header-actions .language-switch {
+    font-size: 15px;
+    padding: 8px 4px;
+  }
+  .hero-actions .text-link {
+    font-size: 16px;
+  }
+  .hero-foot,
+  .image-caption,
+  .footer-bottom,
+  .footer-top > a:not(.brand),
+  .doctor-list small {
+    font-size: 15px;
+  }
+  .doctor-list article .button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 375px) {
+  .site-header .button {
+    font-size: 13px;
+    padding: 11px 10px;
+  }
+}
+
+/* Booking */
+.booking {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 50px;
+  align-items: start;
+}
+.booking-steps {
+  min-width: 0;
+}
+.booking fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0 0 38px;
+  min-width: 0;
+  transition: opacity 0.2s;
+}
+.booking fieldset:disabled {
+  opacity: 0.5;
+}
+.booking legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  margin-bottom: 20px;
+  font-family: var(--serif);
+  font-size: 32px;
+  line-height: 1.1;
+  color: var(--primary);
+}
+.booking legend span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+.booking button:not(.button),
+.booking-days button {
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  font: inherit;
+  font-size: 15px;
+}
+.booking button:disabled {
+  cursor: not-allowed;
+}
+.booking button[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+.booking button[aria-pressed="false"]:not(:disabled):hover {
+  border-color: var(--primary);
+}
+.booking-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.booking-chips button {
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+.booking-visits {
+  margin-top: 18px;
+}
+.booking-times {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+}
+.booking-times button {
+  border-radius: 8px;
+  padding: 13px 8px;
+}
+.booking-times button:disabled {
+  background: var(--secondary);
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+.booking-doctors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.booking-doctors button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: left;
+}
+.booking-doctors button[aria-pressed="true"] {
+  background: var(--secondary);
+  color: var(--foreground);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.booking-doctors img {
+  width: 64px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 30px 5px 5px 5px;
+  flex-shrink: 0;
+}
+.booking-doctors strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--primary);
+}
+.booking-doctors small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.booking-week {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.booking-week > button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.booking-week > button:disabled {
+  opacity: 0.4;
+}
+.booking-days {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1;
+  min-height: 92px;
+}
+.booking-days button {
+  border-radius: 10px;
+  padding: 10px 4px;
+  text-align: center;
+}
+.booking-days small,
+.booking-days strong {
+  display: block;
+  line-height: 1.35;
+}
+.booking-days small {
+  font-size: 13px;
+}
+.booking-days strong {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+}
+.booking-summary {
+  position: sticky;
+  top: 24px;
+  background: var(--secondary);
+  border-radius: 80px 8px 8px 8px;
+  padding: 42px 32px 30px;
+}
+.booking-summary h2 {
+  font-size: 36px;
+}
+.booking dl,
+.booking-done dl {
+  margin: 22px 0;
+}
+.booking dl > div,
+.booking-done dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+.booking dt,
+.booking-done dt {
+  color: var(--muted-foreground);
+}
+.booking dd,
+.booking-done dd {
+  margin: 0;
+  text-align: right;
+}
+.booking-summary .button {
+  width: 100%;
+}
+.booking-summary .button:disabled {
+  opacity: 0.45;
+  transform: none;
+}
+.section .booking-demo-note {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.booking-done {
+  max-width: 760px;
+  padding: 50px;
+  background: var(--secondary);
+  border-radius: 100px 8px 8px 8px;
+}
+.booking-done h2:focus {
+  outline: none;
+}
+.booking-done-mark {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 22px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.section .booking-done-when {
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-size: 27px;
+  line-height: 1.3;
+  color: var(--primary);
+}
+.booking-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 26px;
+  margin-top: 28px;
+}
+button.text-link {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+/* Contact map and form */
+.contact-extras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.contact-map {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border-radius: 8px;
+}
+.map-land {
+  fill: var(--accent);
+}
+.map-park {
+  fill: oklch(0.88 0.045 145);
+}
+.map-street path {
+  fill: none;
+  stroke: var(--background);
+}
+.map-clinic {
+  fill: var(--primary);
+}
+.map-parking {
+  fill: var(--secondary);
+}
+.map-label {
+  fill: var(--primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+.map-name {
+  fill: var(--primary-foreground);
+  font-family: var(--serif);
+  font-size: 27px;
+}
+.contact-form {
+  background: var(--secondary);
+  border-radius: 8px 80px 8px 8px;
+  padding: 42px;
+}
+.contact-form h2 {
+  font-size: 40px;
+  margin-bottom: 22px;
+}
+.contact-form p + .text-link {
+  margin-top: 20px;
+}
+.contact-form label {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+.contact-form input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 13px 14px;
+  border: 1px solid oklch(0.78 0.02 220);
+  border-radius: 6px;
+  background: var(--background);
+  font: inherit;
+  font-size: 16px;
+}
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.prose-page section h2 {
+  margin: 34px 0 12px;
+  font-size: 32px;
+}
+.prose-page .policy-contact {
+  margin-top: 36px;
+}
+.policy-contact a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1100px) {
+  .booking {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .booking-summary {
+    position: static;
+  }
+}
+@media (min-width: 701px) {
+  .chat-open .booking,
+  .chat-open .contact-extras {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .booking-doctors,
+  .contact-extras {
+    grid-template-columns: 1fr;
+  }
+  .booking-week {
+    gap: 6px;
+  }
+  .booking-week > button {
+    width: 32px;
+    height: 44px;
+    border: 0;
+  }
+  .booking-days {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .booking-done,
+  .contact-form {
+    padding: 32px 24px;
+  }
+  .contact-map {
+    min-height: 300px;
+    height: 300px;
+  }
+  .prose-page section h2 {
+    font-size: 30px;
+  }
 }
