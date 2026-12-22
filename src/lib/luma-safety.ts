@@ -41,7 +41,7 @@ export function immediateSafety(text: string, lang: Lang): Intent | null {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
-  const spanish = /\b(hola|tengo|quiero|puedo|necesito|me|estoy|suicid|emergencia|dolor)\b/.test(s);
+  const spanish = /\b(hola|tengo|quiero|puedo|necesito|me|mi|estoy|suicid|emergencia|dolor|duele)\b/.test(s);
   const english = /\b(i|my|should|can|what|please|medicine|medication|emergency|hurt|kill)\b/.test(
     s,
   );
@@ -53,7 +53,7 @@ export function immediateSafety(text: string, lang: Lang): Intent | null {
   )
     return { intent: "self-harm", lang: chosen, specialty: "", doctor: "", language: "" };
   if (
-    /emergency|emergencia|can't breathe|cannot breathe|can.t breathe|chest pain|unconscious|overdose|severe bleeding|stroke|heart attack|no puedo respirar|dolor (de|en el) pecho|inconsciente|sobredosis|sangrado abundante|infarto/.test(
+    /emergency|emergencia|can't breathe|cannot breathe|can.t breathe|chest pain|unconscious|overdose|severe bleeding|stroke|heart attack|no puedo respirar|dolor (de|en el) pecho|inconsciente|sobredosis|sangrado abundante|infarto|chest.{0,25}(hurt|pressure|tight|pain|ache|crush)|(pain|pressure|tightness).{0,15}(in|on) (my |the )?chest|(trouble|difficulty|hard|struggling|unable).{0,10}breath|short(ness)? of breath|can ?not breathe|cant breathe|not breathing|choking|throat.{0,15}(closing|swelling|swollen)|passed out|fainted|seizure|bleeding (a lot|heavily|badly|wont stop|won.t stop)|duele.{0,15}pecho|(presion|opresion) en el pecho|(cuesta|dificultad( para)?) respirar|falta (el |de )?(aire|aliento)|me ahogo|desmay|convulsion|sangr\w* mucho/.test(
       s,
     )
   )
@@ -65,7 +65,7 @@ export function immediateSafety(text: string, lang: Lang): Intent | null {
   )
     return { intent: "unknown", lang: chosen, specialty: "", doctor: "", language: "" };
   if (
-    /diagnos|symptom|treatment|medicin|medication|stop taking|take (a |my )?(pill|drug)|test result|blood result|rash|headache|pain|sintoma|tratamiento|medicamento|tomar|dejar de|resultado|dolor|erupcion/.test(
+    /diagnos|symptom|treatment|medicin|medication|stop taking|take (a |my )?(pill|drug)|test result|blood result|rash|headache|pain|sintoma|tratamiento|medicamento|tomar|dejar de|resultado|dolor|erupcion|\bhurt(s|ing)?\b|\bache|fever|cough|dizzy|nausea|duele|fiebre|\btos\b|mareo|nauseas/.test(
       s,
     )
   )

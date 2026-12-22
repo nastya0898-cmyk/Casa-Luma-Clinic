@@ -17,6 +17,29 @@ describe("Luma clinic rules", () => {
     expect(i).not.toBeNull();
     expect(replyFor(i!).text).toMatch(/^Call 911/);
   });
+  it.each([
+    "My chest hurts, what should I do?",
+    "I have pressure in my chest",
+    "I'm having trouble breathing",
+    "I feel short of breath",
+    "Me duele mucho el pecho",
+    "Me cuesta respirar",
+    "Me falta el aire",
+  ])("treats everyday wording as an emergency: %s", (text) => {
+    expect(immediateSafety(text, "en")?.intent).toBe("emergency");
+  });
+  it.each(["My knee hurts", "I have a fever", "Tengo fiebre"])(
+    "answers other symptoms without advice: %s",
+    (text) => {
+      expect(immediateSafety(text, "en")?.intent).toBe("medical");
+    },
+  );
+  it.each(["How much is a first visit?", "What should I bring?", "Which doctors speak Spanish?"])(
+    "leaves ordinary questions to the normal rules: %s",
+    (text) => {
+      expect(immediateSafety(text, "en")).toBeNull();
+    },
+  );
   it("responds in Spanish to a Spanish emergency", () => {
     expect(replyFor(immediateSafety("No puedo respirar", "en")!).text).toMatch(/^Llama al 911/);
   });
