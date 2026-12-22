@@ -93,6 +93,7 @@ export const prices = [
 ];
 export const clinic = {
   phone: "(323) 555-0148",
+  email: "hello@casaluma.example",
   address: "1250 Luma Avenue, Los Angeles, CA 90026",
   hours: {
     en: "Monday–Friday, 8 am–6 pm. Saturday, 9 am–1 pm. Closed Sunday.",
@@ -132,14 +133,57 @@ export const titleFor = (page: string, lang: Lang) =>
 declare const __SITE_URL__: string | undefined;
 const SITE_URL = typeof __SITE_URL__ === "string" ? __SITE_URL__ : "";
 const SHARE_IMAGE = SITE_URL + "/og-image.jpg";
-export const pageHead = (page: string, lang: Lang) => {
-  const title = titleFor(page, lang) + " | Casa Luma Clinic";
-  const description = t(
-    lang,
-    "Thoughtful private care in Los Angeles. Explore our fictional clinic, doctors and self-pay prices.",
-    "Atención privada en Los Ángeles. Explora nuestra clínica ficticia, médicos y precios.",
-  );
-  const slug = page === "home" ? "" : "/" + page;
+const descriptions: Record<string, [en: string, es: string]> = {
+  home: [
+    "Primary care, dermatology, cardiology and women’s health in Los Angeles, in English and Spanish. See doctors and prices before you book. Fictional clinic, website design by Boldline.",
+    "Atención primaria, dermatología, cardiología y salud de la mujer en Los Ángeles, en inglés y español. Consulta médicos y precios. Clínica ficticia, diseño web de Boldline.",
+  ],
+  doctors: [
+    "Meet the six doctors at Casa Luma. Filter by specialty and by language: English, Spanish, Mandarin or Hindi.",
+    "Conoce a los seis médicos de Casa Luma. Filtra por especialidad y por idioma: inglés, español, mandarín o hindi.",
+  ],
+  specialties: [
+    "Primary care, dermatology, cardiology and women’s health at one Los Angeles address. See what each visit covers.",
+    "Atención primaria, dermatología, cardiología y salud de la mujer en una sola dirección de Los Ángeles. Mira qué incluye cada visita.",
+  ],
+  prices: [
+    "Self-pay prices and visit lengths at Casa Luma: first primary care visit $180 for 45 minutes, follow-up $120, specialist visits from $200.",
+    "Precios de pago privado y duración de las visitas en Casa Luma: primera visita $180 por 45 minutos, seguimiento $120, especialistas desde $200.",
+  ],
+  prepare: [
+    "What to bring, when to arrive and how to change or cancel your visit to Casa Luma.",
+    "Qué traer, a qué hora llegar y cómo cambiar o cancelar tu visita a Casa Luma.",
+  ],
+  about: [
+    "Four specialties and six doctors under one roof in Los Angeles, with prices published before you book.",
+    "Cuatro especialidades y seis médicos bajo un mismo techo en Los Ángeles, con precios publicados antes de reservar.",
+  ],
+  contact: [
+    "Address, opening hours, parking, phone and contact form for Casa Luma Clinic in Los Angeles.",
+    "Dirección, horario, estacionamiento, teléfono y formulario de contacto de Casa Luma Clinic en Los Ángeles.",
+  ],
+  book: [
+    "Choose your doctor, day and time at Casa Luma and see the price before you confirm.",
+    "Elige médico, día y hora en Casa Luma y mira el precio antes de confirmar.",
+  ],
+  privacy: [
+    "What happens to the information you enter on the Casa Luma website, in the forms and in the Luma chat.",
+    "Qué ocurre con la información que escribes en el sitio de Casa Luma, en los formularios y en el chat de Luma.",
+  ],
+  legal: [
+    "Casa Luma is a fictional clinic. Read about the content, medical disclaimer, bookings and prices on this website.",
+    "Casa Luma es una clínica ficticia. Lee sobre el contenido, el aviso médico, las reservas y los precios de este sitio.",
+  ],
+};
+export const pageHead = (
+  page: string,
+  lang: Lang,
+  detail?: { title: string; description: string; path: string },
+) => {
+  const title = (detail?.title ?? titleFor(page, lang)) + " | Casa Luma Clinic";
+  const [en, es] = descriptions[page] ?? descriptions["home"] ?? ["", ""];
+  const description = detail?.description ?? t(lang, en, es);
+  const slug = detail?.path ?? (page === "home" ? "" : "/" + page);
   return {
     links: [
       {

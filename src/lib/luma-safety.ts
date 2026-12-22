@@ -28,6 +28,9 @@ export const intentSchema = z.object({
     "hours",
     "directions",
     "booking",
+    "greeting",
+    "thanks",
+    "person",
     "unknown",
   ]),
   lang: z.enum(["en", "es"]),
@@ -41,7 +44,8 @@ export function immediateSafety(text: string, lang: Lang): Intent | null {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
-  const spanish = /\b(hola|tengo|quiero|puedo|necesito|me|mi|estoy|suicid|emergencia|dolor|duele)\b/.test(s);
+  const spanish =
+    /\b(hola|tengo|quiero|puedo|necesito|me|mi|estoy|suicid|emergencia|dolor|duele)\b/.test(s);
   const english = /\b(i|my|should|can|what|please|medicine|medication|emergency|hurt|kill)\b/.test(
     s,
   );
@@ -87,7 +91,9 @@ export function replyFor(v: Intent) {
             ? "prepare"
             : v.intent === "medical"
               ? "book"
-              : "contact";
+              : v.intent === "greeting" || v.intent === "thanks"
+                ? ""
+                : "contact";
   let text = "";
   if ((v.specialty && !specialty) || (v.doctor && !doctor))
     return {
@@ -164,9 +170,9 @@ export function replyFor(v: Intent) {
         ? matches
             .map(
               (d) =>
-                `${doctorName(d, lang)} — ${specialties.find((s) => s.id === d.specialty)?.[lang]} (${d.languages.map((l) => (lang === "es" ? ({ English: "inglés", Spanish: "español", Mandarin: "mandarín", Hindi: "hindi" }[l] ?? l) : l)).join(", ")})`,
+                `${matches.length > 1 ? "- " : ""}${doctorName(d, lang)} — ${specialties.find((s) => s.id === d.specialty)?.[lang]} (${d.languages.map((l) => (lang === "es" ? ({ English: "inglés", Spanish: "español", Mandarin: "mandarín", Hindi: "hindi" }[l] ?? l) : l)).join(", ")})`,
             )
-            .join("; ") + "."
+            .join("\n")
         : t(
             lang,
             "No matching doctor is listed in the clinic’s data. Please contact the clinic.",
@@ -177,15 +183,36 @@ export function replyFor(v: Intent) {
     case "booking":
       text = t(
         lang,
-        `I can open the booking page${doctor ? " for " + doctorName(doctor, lang) : specialty ? " for " + specialty.en : ""}. This is a booking preview, not a confirmed appointment.`,
-        `Puedo abrir la página de reserva${doctor ? " con " + doctorName(doctor, lang) : specialty ? " para " + specialty.es : ""}. Es una vista previa, no una cita confirmada.`,
+        `I can open the booking page${doctor ? " for " + doctorName(doctor, lang) : specialty ? " for " + specialty.en : ""}. Choose a day and time there. Casa Luma is a demo, so no real appointment is made.`,
+        `Puedo abrir la página de reserva${doctor ? " con " + doctorName(doctor, lang) : specialty ? " para " + specialty.es : ""}. Allí eliges día y hora. Casa Luma es una demostración, así que no se crea una cita real.`,
+      );
+      break;
+    case "greeting":
+      text = t(
+        lang,
+        "Hi! Nice to meet you. I can help you find a doctor, check prices or opening hours, prepare for a visit or book one. What would you like to know?",
+        "¡Hola! Encantada de saludarte. Puedo ayudarte a encontrar médico, consultar precios u horarios, preparar una visita o reservarla. ¿Qué te gustaría saber?",
+      );
+      break;
+    case "thanks":
+      text = t(
+        lang,
+        "You’re welcome! If anything else comes up, I’m right here.",
+        "¡De nada! Si surge algo más, aquí estoy.",
+      );
+      break;
+    case "person":
+      text = t(
+        lang,
+        `Of course. You can call the clinic at ${clinic.phone} or send a message from the contact page. ${clinic.hours.en}`,
+        `Claro. Puedes llamar a la clínica al ${clinic.phone} o escribir desde la página de contacto. ${clinic.hours.es}`,
       );
       break;
     default:
       text = t(
         lang,
-        "That information isn’t available in the clinic’s data. Please contact the clinic.",
-        "Esa información no está disponible en los datos de la clínica. Contacta a la clínica.",
+        "That information isn’t available here, but the clinic can help. I can answer questions about doctors, prices, opening hours, preparing for a visit and booking.",
+        "Esa información no está disponible aquí, pero la clínica puede ayudarte. Puedo responder sobre médicos, precios, horarios, preparación y reservas.",
       );
   }
   return {

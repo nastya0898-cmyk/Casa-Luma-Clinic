@@ -14,6 +14,9 @@ import {
 } from "@/lib/clinic";
 import { MeetDoctors, EditorialSpecialties, RevealImage, FinalVisit } from "./clinic-editorial";
 import { portraits, photos } from "@/lib/clinic-images";
+import { BookingFlow } from "./booking-flow";
+import { ContactExtras } from "./contact-extras";
+import { PolicyPage } from "./policy-page";
 const image = { url: "/images/clinic-morning.webp" };
 import { ClinicWalkthrough } from "./clinic-walkthrough";
 export function ClinicPage({ page = "home" }: { page?: string }) {
@@ -347,43 +350,18 @@ export function ClinicPage({ page = "home" }: { page?: string }) {
             <>
               <p>{t(lang, "In an emergency, call 911.", "En una emergencia, llama al 911.")}</p>
               <Location lang={lang} contact />
+              <ContactExtras lang={lang} />
             </>
           )}
           {page === "book" && (
-            <div className="booking-placeholder">
-              <h2>{t(lang, "Let’s make time for you.", "Hagamos tiempo para ti.")}</h2>
-              {search.doctor && (
-                <p>
-                  {(() => {
-                    const selected = doctors.find((d) => d.id === search.doctor);
-                    return selected ? doctorName(selected, lang) : "";
-                  })()}
-                </p>
-              )}
-              {search.specialty && (
-                <p>{specialties.find((s) => s.id === search.specialty)?.[lang]}</p>
-              )}
-              <p>
-                {t(
-                  lang,
-                  "Your selection is ready. Online booking is a concept placeholder; no appointment will be created.",
-                  "Tu selección está lista. Las reservas son un ejemplo conceptual; no se creará ninguna cita.",
-                )}
-              </p>
-              <Link className="button" to="/$lang/contact" params={{ lang }}>
-                {t(lang, "Contact the clinic", "Contactar a la clínica")}
-              </Link>
-            </div>
+            <BookingFlow
+              key={`${search.specialty ?? ""}-${search.doctor ?? ""}`}
+              lang={lang}
+              initialSpecialty={search.specialty ?? ""}
+              initialDoctor={search.doctor ?? ""}
+            />
           )}
-          {(page === "privacy" || page === "legal") && (
-            <p>
-              {t(
-                lang,
-                "Concept placeholder. This fictional website does not create appointments or store chat messages. Do not share personal or health information with Luma.",
-                "Página conceptual. Este sitio ficticio no crea citas ni guarda mensajes del chat. No compartas información personal o de salud con Luma.",
-              )}
-            </p>
-          )}
+          {(page === "privacy" || page === "legal") && <PolicyPage page={page} lang={lang} />}
         </section>
       )}
     </main>
@@ -473,6 +451,9 @@ export function Location({ lang, contact = false }: { lang: Lang; contact?: bool
         <p>{clinic.parking[lang]}</p>
         <p>
           <a href="tel:+13235550148">{clinic.phone}</a>
+        </p>
+        <p>
+          <a href={`mailto:${clinic.email}`}>{clinic.email}</a>
         </p>
         {!contact && (
           <Link className="text-link" to="/$lang/contact" params={{ lang }}>

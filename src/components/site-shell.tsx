@@ -96,8 +96,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <span>
               {t(
                 lang,
-                "Concept project. The clinic, doctors and prices are fictional.",
-                "Proyecto conceptual. La clínica, los médicos y los precios son ficticios.",
+                "The clinic, doctors and prices are fictional.",
+                "La clínica, los médicos y los precios son ficticios.",
               )}
             </span>
             <div>
@@ -114,7 +114,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               target="_blank"
               rel="noopener"
             >
-              {t(lang, "Created by", "Creado por")} <strong>Boldline</strong>
+              Website Design by <strong>Boldline</strong>
             </a>
           </div>
         </footer>

@@ -37,6 +37,16 @@ describe("Luma built-in classifier", () => {
     expect(ask("How do I cancel my appointment?").intent).toBe("cancellation");
     expect(ask("Is there parking?").intent).toBe("directions");
   });
+  it("answers greetings, thanks and requests for a person", () => {
+    for (const text of ["hi", "Hello there!", "Hola", "Good morning"])
+      expect(ask(text).intent).toBe("greeting");
+    for (const text of ["thanks", "Thank you so much", "gracias"])
+      expect(ask(text).intent).toBe("thanks");
+    expect(ask("Can I talk to a real person?").intent).toBe("person");
+    expect(ask("Hi, how much is a first visit?").intent).toBe("prices");
+    expect(replyFor(intentSchema.parse(ask("hola", "en")))).toMatchObject({ action: "" });
+    expect(ask("hola", "en").lang).toBe("es");
+  });
   it("never invents insurance or unrelated answers", () => {
     expect(ask("Do you take my insurance?").intent).toBe("unknown");
     expect(ask("Tell me a joke").intent).toBe("unknown");

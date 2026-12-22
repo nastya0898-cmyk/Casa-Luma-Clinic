@@ -1,6 +1,6 @@
 # Casa Luma Clinic
 
-Bilingual (English / Spanish) concept website for a fictional private clinic in Los Angeles.
+Bilingual (English / Spanish) website design for a fictional private clinic in Los Angeles.
 The clinic, doctors and prices are fictional. Created by [Boldline](https://boldlinesmm.com/en).
 
 ## Stack
